@@ -12,6 +12,9 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="SpringBoot02" options="-parameters" />
+      <module name="SpringBoot02.main" options="-parameters" />
+      <module name="SpringBoot02.test" options="-parameters" />
       <module name="Springboot01" options="-parameters" />
     </option>
   </component>
