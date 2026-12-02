@@ -38,8 +38,8 @@ spring:
       stat-view-servlet:
         enabled: true
         url-pattern: /druid/*
-        login-username: admin
-        login-password: admin123
+        login-username: root
+        login-password: root
         allow:
         deny:
       # ========== SQL 防火墙 ==========
