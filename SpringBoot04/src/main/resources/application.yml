@@ -3,10 +3,51 @@ spring:
     name: SpringBoot04
 
   datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
     url: jdbc:mysql://localhost:3306/testdb?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
+    # ========== Druid 连接池配置 ==========
+    druid:
+      # 初始连接数
+      initial-size: 5
+      # 最小空闲连接数
+      min-idle: 5
+      # 最大活跃连接数
+      max-active: 20
+      # 获取连接最大等待时间（毫秒）
+      max-wait: 60000
+      # 连接检测 SQL
+      validation-query: SELECT 1
+      # 空闲连接检测时间间隔（毫秒）
+      time-between-eviction-runs-millis: 60000
+      # 连接最小生存时间（毫秒）
+      min-evictable-idle-time-millis: 300000
+      # 连接最大生存时间（毫秒）
+      max-evictable-idle-time-millis: 900000
+      # 借出连接时检测有效性
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      # 是否缓存 preparedStatement（MySQL 建议关闭）
+      pool-prepared-statements: false
+      # 监控统计过滤器
+      filters: stat,wall,slf4j
+      # ========== Druid 监控页面配置 ==========
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: admin
+        login-password: admin123
+        allow:
+        deny:
+      # ========== SQL 防火墙 ==========
+      wall-filter:
+        enabled: true
+        config:
+          multi-statement-allow: false
+
 
 mybatis:
   # Mapper XML 文件位置
