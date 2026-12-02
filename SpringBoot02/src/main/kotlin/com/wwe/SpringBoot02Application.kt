@@ -1,4 +1,4 @@
-package com.wwe.springboot02
+package com.wwe
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
