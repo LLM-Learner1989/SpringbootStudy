@@ -1,5 +1,7 @@
 package com.wwe.impl
 
+import com.github.pagehelper.PageHelper
+import com.github.pagehelper.PageInfo
 import com.wwe.mapper.UserMapper
 import com.wwe.pojo.User
 import com.wwe.service.UserService
@@ -12,8 +14,9 @@ class UserServiceImpl : UserService {
     @Autowired
     private lateinit var userMapper: UserMapper
 
-    override fun findAllUsers(): List<User> {
-        return userMapper.selectAllUsers()
+    override fun findAllUsers(pageNum: Int, pageSize: Int): PageInfo<User> {
+        PageHelper.startPage<User>(pageNum, pageSize)
+        return PageInfo(userMapper.selectAllUsers())
     }
 
     override fun selectOneUser(uid: Int): User? {
