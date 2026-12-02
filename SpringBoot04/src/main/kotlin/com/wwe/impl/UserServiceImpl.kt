@@ -15,4 +15,20 @@ class UserServiceImpl : UserService {
     override fun findAllUsers(): List<User> {
         return userMapper.selectAllUsers()
     }
+
+    override fun selectOneUser(uid: Int): User? {
+        return userMapper.selectOneUser(uid)
+    }
+
+    override fun save(user: User): Int {
+        return userMapper.save(user)
+    }
+
+    override fun update(user: User): Int {
+        return userMapper.update(user)
+    }
+
+    override fun delete(uid: Int): Int {
+        return userMapper.delete(uid)
+    }
 }
