@@ -15,8 +15,8 @@
 
     <!-- 保存用户（useGeneratedKeys 自动回填自增主键到 user.uid） -->
     <insert id="save" parameterType="User" useGeneratedKeys="true" keyProperty="uid">
-        INSERT INTO t_user (uname, pwd, real_name, identity)
-        VALUES (#{uname}, #{pwd}, #{realName}, #{identity})
+        INSERT INTO t_user (uname, pwd, realname, identity)
+        VALUES (#{uname}, #{pwd}, #{realname}, #{identity})
     </insert>
 
     <!-- 更新用户（动态 SET，只更新非空字段） -->
@@ -25,7 +25,7 @@
         <set>
             <if test="uname != null and uname != ''">uname = #{uname},</if>
             <if test="pwd != null and pwd != ''">pwd = #{pwd},</if>
-            <if test="realName != null">real_name = #{realName},</if>
+            <if test="realname != null">realname = #{realname},</if>
             <if test="identity != null">identity = #{identity},</if>
         </set>
         WHERE uid = #{uid}
