@@ -26,6 +26,10 @@ dependencies {
     implementation("tools.jackson.module:jackson-module-kotlin")
 
     implementation("com.alibaba:druid-spring-boot-4-starter:1.2.28")
+
+    // PageHelper 分页插件（Spring Boot 4.x 最新）
+    implementation("com.github.pagehelper:pagehelper-spring-boot-starter:4.1.1")
+
     runtimeOnly("com.mysql:mysql-connector-j")
 
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")

@@ -59,3 +59,16 @@ mybatis:
     map-underscore-to-camel-case: true
     # 控制台打印 SQL（开发用，生产环境建议注释掉）
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ========== PageHelper 分页插件配置 ==========
+pagehelper:
+  # 数据库方言（自动识别，可不配置）
+  helper-dialect: mysql
+  # 分页合理化：页码小于 1 查第 1 页，大于最后一页查最后一页
+  reasonable: true
+  # 支持通过 Mapper 接口参数来传递分页参数
+  support-methods-arguments: true
+  # 参数对象名（可选）
+  params: count=countSql
+  # 打印执行 SQL 行数
+  auto-runtime-dialect: true
