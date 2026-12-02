@@ -7,4 +7,33 @@
     <select id="selectAllUsers" resultType="User">
         SELECT * FROM t_user
     </select>
+
+    <!-- 根据主键 uid 查询一条用户数据 -->
+    <select id="selectOneUser" parameterType="int" resultType="User">
+        SELECT * FROM t_user WHERE uid = #{uid}
+    </select>
+
+    <!-- 保存用户（useGeneratedKeys 自动回填自增主键到 user.uid） -->
+    <insert id="save" parameterType="User" useGeneratedKeys="true" keyProperty="uid">
+        INSERT INTO t_user (uname, pwd, real_name, identity)
+        VALUES (#{uname}, #{pwd}, #{realName}, #{identity})
+    </insert>
+
+    <!-- 更新用户（动态 SET，只更新非空字段） -->
+    <update id="update" parameterType="User">
+        UPDATE t_user
+        <set>
+            <if test="uname != null and uname != ''">uname = #{uname},</if>
+            <if test="pwd != null and pwd != ''">pwd = #{pwd},</if>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="identity != null">identity = #{identity},</if>
+        </set>
+        WHERE uid = #{uid}
+    </update>
+
+    <!-- 根据主键 uid 删除一条用户数据 -->
+    <delete id="delete" parameterType="int">
+        DELETE FROM t_user WHERE uid = #{uid}
+    </delete>
+
 </mapper>
