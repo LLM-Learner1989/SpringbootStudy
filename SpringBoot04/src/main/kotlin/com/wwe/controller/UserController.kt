@@ -57,6 +57,7 @@ class UserController {
         @Parameter(description = "Unique identifier of the user to retrieve", example = "1")
         @PathVariable uid: Int
     ): User? {
+        println("selectOneUser uid: $uid")
         return userService.selectOneUser(uid)
     }
 

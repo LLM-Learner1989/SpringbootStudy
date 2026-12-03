@@ -2,6 +2,17 @@ spring:
   application:
     name: SpringBoot04
 
+  # 开启热重启（你改代码保存后，Spring Boot 自动重启，不用手动停启应用）
+  devtools:
+    restart:
+      enabled: true        # 默认就是 true，显式声明
+      additional-paths:   # 额外监听路径
+        - src/main/resources
+      exclude:
+        - WEB-INF/*
+    livereload:
+      enabled: true        # 静态资源热刷新
+
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
     url: jdbc:mysql://localhost:3306/testdb?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
@@ -47,7 +58,6 @@ spring:
         enabled: true
         config:
           multi-statement-allow: false
-
 
 mybatis:
   # Mapper XML 文件位置

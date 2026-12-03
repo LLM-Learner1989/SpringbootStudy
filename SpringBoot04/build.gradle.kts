@@ -33,6 +33,9 @@ dependencies {
     // Swagger UI 文档（Spring Boot 4.x 专用 springdoc v3，旧 springfox 已停更）
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
+    // Spring Boot DevTools：开启热重启（ 你改代码保存后，Spring Boot 自动重启，不用手动停启应用）
+    runtimeOnly("org.springframework.boot:spring-boot-devtools")
+
     runtimeOnly("com.mysql:mysql-connector-j")
 
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
