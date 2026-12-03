@@ -14,8 +14,8 @@ class InterceptorConfig : WebMvcConfigurer {
 
     override fun addInterceptors(registry: InterceptorRegistry) {
         registry.addInterceptor(myInterceptor)
-            .addPathPatterns("/*")
-            .excludePathPatterns("/login")
+            .addPathPatterns("/**")
+            .excludePathPatterns("/login", "/css/**", "/js/**", "/images/**")
     }
 }
 
