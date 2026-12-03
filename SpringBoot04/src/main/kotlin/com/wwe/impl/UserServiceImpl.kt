@@ -7,6 +7,8 @@ import com.wwe.pojo.User
 import com.wwe.service.UserService
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Propagation
+import org.springframework.transaction.annotation.Transactional
 
 @Service
 class UserServiceImpl : UserService {
@@ -31,7 +33,10 @@ class UserServiceImpl : UserService {
         return userMapper.update(user)
     }
 
+    @Transactional(propagation = Propagation.REQUIRED)
     override fun delete(uid: Int): Int {
-        return userMapper.delete(uid)
+        val row = userMapper.delete(uid)
+        10 / 0
+        return row
     }
 }
