@@ -72,6 +72,16 @@
                         <plugin>spring</plugin>
                     </compilerPlugins>
                 </configuration>
+
+                <!-- ⬇️ 关键：Spring Boot 4.x + Kotlin 2.x 必须显式加这个扩展，否则找不到 spring 插件 -->
+                <dependencies>
+                    <dependency>
+                        <groupId>org.jetbrains.kotlin</groupId>
+                        <artifactId>kotlin-maven-allopen</artifactId>
+                        <version>${kotlin.version}</version>
+                    </dependency>
+                </dependencies>
+
             </plugin>
         </plugins>
     </build>
