@@ -29,6 +29,9 @@ dependencies {
 
     // PageHelper 分页插件（Spring Boot 4.x 最新）
     implementation("com.github.pagehelper:pagehelper-spring-boot-starter:4.1.1")
+    
+    // Swagger UI 文档（Spring Boot 4.x 专用 springdoc v3，旧 springfox 已停更）
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
     runtimeOnly("com.mysql:mysql-connector-j")
 

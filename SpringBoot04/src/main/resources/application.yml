@@ -72,3 +72,16 @@ pagehelper:
   params: count=countSql
   # 打印执行 SQL 行数
   auto-runtime-dialect: true
+
+# ========== Swagger UI / springdoc 配置 ==========
+springdoc:
+  api-docs:
+    path: /v3/api-docs       # OpenAPI JSON 路径
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html   # Swagger UI 页面路径
+    enabled: true
+    # 开启分组（可选）
+    groups-order: DESC
+    operations-sorter: method  # 按 HTTP 方法排序
+    tags-sorter: alpha         # 按 tag 名称字母排序
