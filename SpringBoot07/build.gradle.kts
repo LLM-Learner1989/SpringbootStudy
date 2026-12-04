@@ -33,6 +33,9 @@ dependencies {
     // MyBatis Plus（Spring Boot 4 专用 starter，内部已传递依赖原生 mybatis-spring-boot-starter）
     implementation("com.baomidou:mybatis-plus-spring-boot4-starter:3.5.18")
 
+    // 分页插件专用模块（3.5.9+ 起被拆分，PaginationInnerInterceptor 在此 jar 中；JDK 11+ 用这个）
+    implementation("com.baomidou:mybatis-plus-jsqlparser:3.5.18")
+
     // 单元测试依赖
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
