@@ -30,6 +30,9 @@ dependencies {
     // Druid 连接池（Spring Boot 4 专用 starter）
     implementation("com.alibaba:druid-spring-boot-4-starter:1.2.28")
 
+    // MyBatis Plus（Spring Boot 4 专用 starter，内部已传递依赖原生 mybatis-spring-boot-starter）
+    implementation("com.baomidou:mybatis-plus-spring-boot4-starter:3.5.18")
+
     // 单元测试依赖
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
