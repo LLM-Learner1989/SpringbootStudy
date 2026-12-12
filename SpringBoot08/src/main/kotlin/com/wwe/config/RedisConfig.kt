@@ -1,5 +1,6 @@
 package com.wwe.config
 
+import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.data.redis.connection.RedisConnectionFactory
@@ -20,8 +21,14 @@ class RedisConfig {
         template.keySerializer = stringSerializer
         template.hashKeySerializer = stringSerializer
 
-        // Value → Jackson 3 JSON 序列化
-        val jsonSerializer = GenericJacksonJsonRedisSerializer.builder().build()
+        // Value → Jackson 3 JSON 序列化 + 开启类型推断
+        val typeValidator = BasicPolymorphicTypeValidator.builder()
+            .allowIfSubType(Object::class.java)
+            .build()
+
+        val jsonSerializer = GenericJacksonJsonRedisSerializer.builder()
+            .enableDefaultTyping(typeValidator)
+            .build()
         template.valueSerializer = jsonSerializer
         template.hashValueSerializer = jsonSerializer
 
