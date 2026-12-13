@@ -11,3 +11,4 @@ spring:
           max-idle: 8      # 最大空闲连接
           min-idle: 0      # 最小空闲连接
           max-wait: 100ms  # 获取连接最大等待时间
+          enabled: true
