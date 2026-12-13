@@ -87,6 +87,7 @@ class RedisTest {
         println("【弹出】：$popped")
     }
 
+
     private companion object {
         const val REDIS_KEY = "user:100"
         const val REDIS_HASH_KEY = "user:100:hash"
