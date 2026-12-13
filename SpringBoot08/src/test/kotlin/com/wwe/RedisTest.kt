@@ -87,11 +87,24 @@ class RedisTest {
         println("【弹出】：$popped")
     }
 
+    @Test
+    fun testSet() {
+        val setOps = stringRedisTemplate.opsForSet()
+
+        // ✅ 添加元素（自动去重）
+        setOps.add(REDIS_SET_KEY, "张彪", "李四", "王五", "张彪", "李四")
+
+        // ✅ 获取所有元素（无序！不保证你添加的顺序）
+        val members = setOps.members(REDIS_SET_KEY)
+        println("【所有元素】：$members")
+    }
+
+
 
     private companion object {
         const val REDIS_KEY = "user:100"
         const val REDIS_HASH_KEY = "user:100:hash"
         const val REDIS_LIST_KEY = "user:100:list"
-
+        const val REDIS_SET_KEY = "user:100:set"
     }
 }
