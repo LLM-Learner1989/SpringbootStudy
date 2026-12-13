@@ -29,9 +29,9 @@ class RedisTest {
     @Test
     fun testObject() {
         val user = User("张彪", 25)
-        redisTemplate.opsForValue().set("user:100", user)
+        redisTemplate.opsForValue().set(REDIS_KEY, user)
 
-        val savedUser = redisTemplate.opsForValue().get("user:100") as User
+        val savedUser = redisTemplate.opsForValue().get(REDIS_KEY) as User
         println("【对象】user: $savedUser")
     }
 
@@ -40,9 +40,9 @@ class RedisTest {
         val user = User("张彪", 25)
         val json = objectMapper.writeValueAsString(user)
 
-        stringRedisTemplate.opsForValue().set("user:100", json)
+        stringRedisTemplate.opsForValue().set(REDIS_KEY, json)
 
-        val savedJson = stringRedisTemplate.opsForValue().get("user:100")
+        val savedJson = stringRedisTemplate.opsForValue().get(REDIS_KEY)
 
         if (savedJson != null) {
             val savedUser = objectMapper.readValue(savedJson, User::class.java)
@@ -50,5 +50,47 @@ class RedisTest {
         } else {
             println("【手动反序列化】key not found!")
         }
+    }
+
+    @Test
+    fun testHash() {
+        val hashOps = stringRedisTemplate.opsForHash<String, String>()
+        hashOps.put(REDIS_HASH_KEY, "name", "Bronson Reed")
+        hashOps.put(REDIS_HASH_KEY, "age", "38")
+
+        hashOps.entries(REDIS_HASH_KEY).forEach { (field, value) ->
+            println("$field: $value")
+        }
+    }
+
+    @Test
+    fun testList() {
+        val listOps = stringRedisTemplate.opsForList()
+
+        // ✅ 左压（头部插入）- 栈的方式，先压的排在后面
+        listOps.leftPush(REDIS_LIST_KEY, "张彪")
+        listOps.leftPush(REDIS_LIST_KEY, "张军波")
+        listOps.leftPush(REDIS_LIST_KEY, "张军宏")
+
+        // ✅ 右压（尾部插入）- 队列的方式
+        listOps.rightPush(REDIS_LIST_KEY, "张桐洲")
+
+        // ✅ 范围查询：0 是首元素，-1 是末尾
+        val all = listOps.range(REDIS_LIST_KEY, 0, -1)
+        println("【全部】：$all")
+
+        // ✅ 获取列表长度
+        val size = listOps.size(REDIS_LIST_KEY)
+        println("【长度】：$size")
+
+        val popped = listOps.leftPop(REDIS_LIST_KEY)
+        println("【弹出】：$popped")
+    }
+
+    private companion object {
+        const val REDIS_KEY = "user:100"
+        const val REDIS_HASH_KEY = "user:100:hash"
+        const val REDIS_LIST_KEY = "user:100:list"
+
     }
 }
