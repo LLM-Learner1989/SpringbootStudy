@@ -99,12 +99,38 @@ class RedisTest {
         println("【所有元素】：$members")
     }
 
+    @Test
+    fun testSortedSet() {
+        val zSetOps = stringRedisTemplate.opsForZSet()
 
+        // ✅ 添加元素：member + score（分数决定排序，score 越小越靠前）
+        zSetOps.add(REDIS_ZSET_KEY, "张彪", 95.0)
+        zSetOps.add(REDIS_ZSET_KEY, "李四", 88.0)
+        zSetOps.add(REDIS_ZSET_KEY, "王五", 92.0)
+        zSetOps.add(REDIS_ZSET_KEY, "赵六", 88.0)
+
+        // ✅ 正序查询（分数从低到高）- 0 开头，-1 末尾
+        val asc = zSetOps.range(REDIS_ZSET_KEY, 0, -1)
+        println("【正序（低→高）】$asc")
+
+        // ✅ 倒序查询（分数从高到低）
+        val desc = zSetOps.reverseRange(REDIS_ZSET_KEY, 0, -1)
+        println("【倒序（高→低）】$desc")
+
+        // ✅ 查元素及其分数（正序，带 WITHSCORES）
+        val withScores = zSetOps.rangeWithScores(REDIS_ZSET_KEY, 0, -1)
+        withScores.forEach { println("  ${it.value} → ${it.score}") }
+
+        // ✅ 获取排名（从 0 开始，分数越低排名越小）
+        val rank = zSetOps.rank(REDIS_ZSET_KEY, "张彪")
+        println("【张彪排名（正序）】$rank")   // 3（第4名）
+    }
 
     private companion object {
         const val REDIS_KEY = "user:100"
         const val REDIS_HASH_KEY = "user:100:hash"
         const val REDIS_LIST_KEY = "user:100:list"
         const val REDIS_SET_KEY = "user:100:set"
+        const val REDIS_ZSET_KEY = "user:100:zset"
     }
 }
