@@ -25,6 +25,9 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-json")
     implementation("org.apache.commons:commons-pool2")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
+
+    runtimeOnly("io.netty:netty-resolver-dns-native-macos:4.2.20.Final:osx-aarch_64")
+
     testImplementation("org.springframework.boot:spring-boot-starter-data-redis-test")
     testImplementation("org.springframework.boot:spring-boot-starter-session-data-redis-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")

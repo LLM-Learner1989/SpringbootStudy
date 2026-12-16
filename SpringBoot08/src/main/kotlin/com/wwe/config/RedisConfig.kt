@@ -23,7 +23,7 @@ class RedisConfig {
 
         // Value → Jackson 3 JSON 序列化 + 开启类型推断
         val typeValidator = BasicPolymorphicTypeValidator.builder()
-            .allowIfSubType(Object::class.java)
+            .allowIfSubType(Any::class.java)
             .build()
 
         val jsonSerializer = GenericJacksonJsonRedisSerializer.builder()
